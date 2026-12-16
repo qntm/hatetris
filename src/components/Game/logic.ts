@@ -306,30 +306,33 @@ export const getLogic = ({
       mode,
       replay,
       wellStateId,
+
+      // We mutate this in place instead of cloning it.
+      // This is technically a no-no because in theory such a mutation, alone, does not cause a re-render
+      // However we do also update `wellStateId` at the same time so in practice it's fine
+      // TODO: React Hooks, for goodness' sake?
       wellStates
     } = state
     const nextWellStateId = wellStateId + 1
 
     let nextReplay
-    let nextWellStates
 
     if (wellStateId in replay && move === replay[wellStateId]) {
       nextReplay = replay
-      nextWellStates = wellStates
     } else {
       // Push the new move
       nextReplay = replay.slice(0, wellStateId).concat([move])
 
       // And truncate the future
-      nextWellStates = wellStates.slice(0, wellStateId + 1)
+      wellStates.splice(wellStateId + 1, wellStates.length - (wellStateId + 1))
     }
 
-    if (!(nextWellStateId in nextWellStates)) {
-      const nextWellState = getNextState(nextWellStates[wellStateId], move)
-      nextWellStates = [...nextWellStates, nextWellState]
+    if (!(nextWellStateId in wellStates)) {
+      const nextWellState = getNextState(wellStates[wellStateId], move)
+      wellStates.push(nextWellState)
     }
 
-    const nextWellState = nextWellStates[nextWellStateId]
+    const nextWellState = wellStates[nextWellStateId]
 
     // Is the game over?
     // It is impossible to get bits at row (bar - 2) or higher without getting a bit at
@@ -369,7 +372,6 @@ export const getLogic = ({
       ...state,
       mode: nextMode,
       wellStateId: nextWellStateId,
-      wellStates: nextWellStates,
       replay: nextReplay
     }
   }
