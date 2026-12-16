@@ -327,12 +327,8 @@ export const getLogic = ({
       wellStates.splice(wellStateId + 1, wellStates.length - (wellStateId + 1))
     }
 
-    if (!(nextWellStateId in wellStates)) {
-      const nextWellState = getNextState(wellStates[wellStateId], move)
-      wellStates.push(nextWellState)
-    }
-
-    const nextWellState = wellStates[nextWellStateId]
+    const nextWellState = getNextState(wellStates[wellStateId], move)
+    wellStates.push(nextWellState)
 
     // Is the game over?
     // It is impossible to get bits at row (bar - 2) or higher without getting a bit at
