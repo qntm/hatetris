@@ -134,7 +134,7 @@ export const getLogic = ({
     // Node.js code coverage tooling stores the number of line hits as a signed int32.
     // Unfortunately, during unit testing, we hit this function more than 2^31 times,
     // causing the apparent hit count to go negative!
-    const obstruction = (row, y) =>
+    const obstruction = (row: number, y: number) =>
       wellState.core.well[yActual + y] & (row << xActual)
     /* node:coverage enable */
 
