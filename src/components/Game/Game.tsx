@@ -27,7 +27,7 @@ export const hatetris: Enemy = {
   shortDescription: 'HATETRIS',
   buttonDescription: 'HATETRIS, the original and worst',
   ai: hatetrisAi,
-  highScore: 4178
+  highScore: 48028
 }
 
 export const hatetrisMild: Enemy = {
