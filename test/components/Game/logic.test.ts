@@ -38,6 +38,7 @@ const hatetris4178 = await fsPromises.readFile('./test/components/Game/runs/hate
 const hatetris4354 = await fsPromises.readFile('./test/components/Game/runs/hatetris-4354-david&felipe.txt', 'utf8')
 const hatetris8962 = await fsPromises.readFile('./test/components/Game/runs/hatetris-8962-skidikipopop.txt', 'utf8')
 const hatetris48028 = await fsPromises.readFile('./test/components/Game/runs/hatetris-48028-skidikipopop.txt', 'utf8')
+// const hatetris1048575 = await fsPromises.readFile('./test/components/Game/runs/hatetris-1048575-tim.txt', 'utf8')
 const brz55 = await fsPromises.readFile('./test/components/Game/runs/brz-55-qntm.txt', 'utf8')
 const burg643 = await fsPromises.readFile('./test/components/Game/runs/burg-643-grochowski.txt', 'utf8')
 const burg676 = await fsPromises.readFile('./test/components/Game/runs/burg-676-david&felipe.txt', 'utf8')
@@ -128,6 +129,7 @@ describe('logic', () => {
     checkKnownReplay({ aiName: 'HATETRIS', enemy: hatetris, name: 'David & Felipe (7)', expectedScore: 4354, replay: hatetris4354 })
     checkKnownReplay({ aiName: 'HATETRIS', enemy: hatetris, name: 'skidikipopop (2)', expectedScore: 8962, replay: hatetris8962 })
     checkKnownReplay({ aiName: 'HATETRIS', enemy: hatetris, name: 'skidikipopop (3)', expectedScore: 48028, replay: hatetris48028 })
+    // checkKnownReplay({ aiName: 'HATETRIS', enemy: hatetris, name: 'Tim (4)', expectedScore: 1048575, replay: hatetris1048575 })
 
     checkKnownReplay({
       aiName: 'HATETRIS',
